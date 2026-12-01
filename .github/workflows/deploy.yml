@@ -21,7 +21,7 @@ jobs:
           key: ${{ secrets.DO_SSH_KEY }}
           port: 22
           source: "./,!.git/,!tmp/,!node_modules/"
-          target: "/var/www/breeze"
+          target: "/srv/breeze"
 
       - name: Deploy Docker container
         uses: appleboy/ssh-action@v1.2.1
@@ -31,7 +31,7 @@ jobs:
           key: ${{ secrets.DO_SSH_KEY }}
           port: 22
           script: |
-            cd /var/www/breeze
+            cd /srv/breeze
 
             cat <<EOF > .env
             OPENWEATHER_API_KEY=${{ secrets.OPENWEATHER_API_KEY }}
@@ -42,3 +42,5 @@ jobs:
 
             docker compose down || true
             docker compose up -d --build --remove-orphans
+            cp site.caddy /srv/sites/breeze.caddy
+            docker exec gesso-caddy-1 caddy reload --config /etc/caddy/Caddyfile

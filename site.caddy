@@ -1,0 +1,3 @@
+breeze.joeburgess.dev {
+	reverse_proxy breeze:8080
+}
