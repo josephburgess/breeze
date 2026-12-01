@@ -8,14 +8,11 @@ services:
     restart: unless-stopped
     env_file:
       - .env
-    ports:
-      - "8080:8080"
     volumes:
-      - /var/www/breeze/data:/app/data
+      - ./data:/app/data
     networks:
-      - joeburgess-network
+      - edge
 
 networks:
-  joeburgess-network:
-    name: joeburgess-network
+  edge:
     external: true
